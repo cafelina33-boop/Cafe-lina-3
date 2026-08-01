@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function() {
+        try {
+          var originalFetch = window.fetch || fetch;
+          var fetchValue = originalFetch;
+          
+          function defineFetchProp(obj) {
+            Object.defineProperty(obj, 'fetch', {
+              get: function() {
+                return fetchValue;
+              },
+              set: function(val) {
+                fetchValue = val;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          }
+
+          defineFetchProp(window);
+        } catch (e) {
+          console.warn('Failed to make window.fetch writable on instance, trying prototype:', e);
+          try {
+            var proto = Object.getPrototypeOf(window);
+            if (proto) {
+              var originalFetch = proto.fetch || window.fetch || fetch;
+              var fetchValue = originalFetch;
+              Object.defineProperty(proto, 'fetch', {
+                get: function() {
+                  return fetchValue;
+                },
+                set: function(val) {
+                  fetchValue = val;
+                },
+                configurable: true,
+                enumerable: true
+              });
+            }
+          } catch (err) {
+            console.error('Could not polyfill fetch writability on prototype:', err);
+          }
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe Lina - Fine Coffee & Dining</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

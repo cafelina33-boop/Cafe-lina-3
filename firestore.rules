@@ -1,0 +1,141 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Global default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Users Collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 2. Products Collection (replacing foods)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 3. Categories Collection
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 4. Orders Collection
+    match /orders/{orderId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 5. Reservations Collection
+    match /reservations/{reservationId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 6. Customers Collection
+    match /customers/{customerId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 7. Reviews Collection
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 8. Gallery Collection
+    match /gallery/{galleryId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 9. Settings Collection
+    match /settings/{settingsId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 10. Notifications Collection
+    match /notifications/{notificationId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 11. Inventory Collection
+    match /inventory/{inventoryId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 12. Promotions Collection
+    match /promotions/{promoId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 13. Activity Logs Collection
+    match /activity_logs/{logId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 14. Foods Collection (Legacy fallback)
+    match /foods/{foodId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 15. ERP Suite Collections
+    match /raw_materials/{id} {
+      allow read, write: if true;
+    }
+    match /raw_material_categories/{id} {
+      allow read, write: if true;
+    }
+    match /stores/{id} {
+      allow read, write: if true;
+    }
+    match /suppliers/{id} {
+      allow read, write: if true;
+    }
+    match /customers_erp/{id} {
+      allow read, write: if true;
+    }
+    match /stock_ins/{id} {
+      allow read, write: if true;
+    }
+    match /store_transfers/{id} {
+      allow read, write: if true;
+    }
+    match /payment_transactions/{id} {
+      allow read, write: if true;
+    }
+    match /damage_vouchers/{id} {
+      allow read, write: if true;
+    }
+    match /staff_foods/{id} {
+      allow read, write: if true;
+    }
+    match /store_requests/{id} {
+      allow read, write: if true;
+    }
+    match /bin_cards/{id} {
+      allow read, write: if true;
+    }
+  }
+}

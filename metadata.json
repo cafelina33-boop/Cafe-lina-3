@@ -1,0 +1,6 @@
+{
+  "name": "Cafe Lina",
+  "description": "A modern, premium digital dining & artisan coffee experience for Cafe Lina, featuring online orders, dynamic table reservations, and interactive customer & admin dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

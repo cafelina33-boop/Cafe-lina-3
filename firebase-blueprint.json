@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "Represents a user, customer or staff member at Care Land",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "department": { "type": "string" },
+        "shift": { "type": "string" },
+        "workingHours": { "type": "string" },
+        "salary": { "type": "number" },
+        "performanceScore": { "type": "number" },
+        "blocked": { "type": "boolean" },
+        "loyaltyPoints": { "type": "number" },
+        "attendance": { "type": "array" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "category": {
+      "title": "Category",
+      "description": "Dining and catalog categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "image": { "type": "string" },
+        "displayOrder": { "type": "number" },
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["id", "name"]
+    },
+    "product": {
+      "title": "Product",
+      "description": "A food dish, drink, or catalog product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "calories": { "type": "number" },
+        "prepTime": { "type": "string" },
+        "available": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "todaysSpecial": { "type": "boolean" },
+        "ingredients": { "type": "array" },
+        "stockQuantity": { "type": "number" },
+        "discount": { "type": "number" }
+      },
+      "required": ["id", "name", "price", "category"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "A customer meal order transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string" },
+        "date": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "staffId": { "type": "string" },
+        "receiptFileUrl": { "type": "string" },
+        "timeline": { "type": "array" }
+      },
+      "required": ["id", "customerName", "customerEmail", "items", "totalAmount", "status", "date"]
+    },
+    "reservation": {
+      "title": "Reservation",
+      "description": "Table bookings in the physical restaurant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "guests": { "type": "number" },
+        "status": { "type": "string" },
+        "specialRequests": { "type": "string" },
+        "tableId": { "type": "string" },
+        "staffId": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "date", "time", "guests", "status"]
+    },
+    "customer": {
+      "title": "Customer",
+      "description": "Mirror collection for role-based customers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "loyaltyPoints": { "type": "number" }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "review": {
+      "title": "Review",
+      "description": "Customer feedback review",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "avatar": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "foodName": { "type": "string" }
+      },
+      "required": ["id", "name", "rating", "comment"]
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "A food or ambient photo for the interactive gallery",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "title", "image", "category"]
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "General restaurant configuration, rates and details",
+      "type": "object",
+      "properties": {
+        "restaurantName": { "type": "string" },
+        "restaurantEmail": { "type": "string" },
+        "taxPercent": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "serviceCharge": { "type": "number" },
+        "currency": { "type": "string" },
+        "businessHours": { "type": "string" },
+        "paymentSettings": { "type": "object" },
+        "deliveryOptions": { "type": "array" }
+      },
+      "required": ["restaurantName", "restaurantEmail"]
+    },
+    "notification": {
+      "title": "Notification",
+      "description": "An in-app message or event trigger",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "title", "message", "timestamp", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Users and staff profiles"
+    },
+    "/products/{productId}": {
+      "schema": "product",
+      "description": "Active product catalog"
+    },
+    "/categories/{categoryId}": {
+      "schema": "category",
+      "description": "Product category organization"
+    },
+    "/orders/{orderId}": {
+      "schema": "order",
+      "description": "Customer food orders"
+    },
+    "/reservations/{reservationId}": {
+      "schema": "reservation",
+      "description": "Table reservations list"
+    },
+    "/customers/{customerId}": {
+      "schema": "customer",
+      "description": "Customer specific records list"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "review",
+      "description": "Customer reviews collection"
+    },
+    "/gallery/{galleryId}": {
+      "schema": "gallery",
+      "description": "Interactive gallery catalog"
+    },
+    "/settings/{settingsId}": {
+      "schema": "settings",
+      "description": "Restaurant-wide settings document"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "notification",
+      "description": "System in-app notifications"
+    }
+  }
+}
